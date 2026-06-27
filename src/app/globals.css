@@ -1,26 +1,51 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
 @import "tailwindcss";
 
+/* ══════════════════════════════════════════════
+   DESIGN TOKENS
+   ══════════════════════════════════════════════ */
+
 @theme inline {
+  /* Colors */
   --color-burgundy: #8d2d32;
   --color-burgundy-dark: #6b2126;
   --color-burgundy-light: #a84048;
   --color-vanilla: #fff4df;
   --color-beige: #eaddca;
-  --color-beige-dark: #d4c8b5;
-  --color-charcoal: #2a2a2a;
-  --color-charcoal-light: #4a4a4a;
+  --color-beige-dark: #cfc0aa;
+  --color-charcoal: #1e1e1e;
+  --color-charcoal-light: #5a5a5a;
 
+  /* Fonts */
   --font-heading: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-accent: 'Playfair Display', Georgia, serif;
+
+  /* Spacing Scale (8-point grid) */
+  --spacing-1: 8px;
+  --spacing-2: 16px;
+  --spacing-3: 24px;
+  --spacing-4: 32px;
+  --spacing-5: 48px;
+  --spacing-6: 64px;
+  --spacing-7: 96px;
+  --spacing-8: 128px;
+  --spacing-9: 160px;
+  --spacing-10: 200px;
+
+  /* Layout */
+  --max-width: 1440px;
+  --content-width: 1280px;
+  --gutter: 40px;
+  --gutter-md: 64px;
+  --gutter-lg: 96px;
 }
 
 /* ══════════════════════════════════════════════
-   BASE STYLES
+   BASE RESET & STYLES
    ══════════════════════════════════════════════ */
 
-* {
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -29,6 +54,7 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--color-vanilla);
+  font-size: 16px;
 }
 
 body {
@@ -38,6 +64,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
 }
 
 ::selection {
@@ -45,8 +72,13 @@ body {
   color: var(--color-vanilla);
 }
 
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
 /* ══════════════════════════════════════════════
-   TYPOGRAPHY
+   TYPOGRAPHY CLASSES
    ══════════════════════════════════════════════ */
 
 .font-heading {
@@ -62,58 +94,103 @@ body {
 }
 
 /* ══════════════════════════════════════════════
-   ARCH WINDOW CLIP PATH
+   UNIVERSAL CONTENT CONTAINER
+   All sections use this for consistent alignment.
    ══════════════════════════════════════════════ */
 
-.arch-clip {
-  clip-path: polygon(
-    0% 30%,
-    0% 100%,
-    100% 100%,
-    100% 30%,
-    95% 18%,
-    87% 9%,
-    77% 3%,
-    65% 0.5%,
-    50% 0%,
-    35% 0.5%,
-    23% 3%,
-    13% 9%,
-    5% 18%
-  );
+.site-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 40px;
+  padding-right: 40px;
 }
 
-.arch-clip-smooth {
-  clip-path: ellipse(50% 100% at 50% 100%);
+@media (max-width: 1024px) {
+  .site-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 }
 
 /* ══════════════════════════════════════════════
-   LUXURY SCROLLBAR
+   SECTION SPACING SYSTEM
+   Consistent vertical rhythm across all sections
    ══════════════════════════════════════════════ */
 
-::-webkit-scrollbar {
-  width: 6px;
+.section-spacing {
+  padding-top: 128px;
+  padding-bottom: 128px;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--color-vanilla);
+.section-spacing-lg {
+  padding-top: 160px;
+  padding-bottom: 160px;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--color-beige-dark);
-  border-radius: 3px;
+.section-spacing-sm {
+  padding-top: 80px;
+  padding-bottom: 80px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-burgundy);
+@media (max-width: 1024px) {
+  .section-spacing {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+  .section-spacing-lg {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+  .section-spacing-sm {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-spacing {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .section-spacing-lg {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  .section-spacing-sm {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
 }
 
 /* ══════════════════════════════════════════════
-   ARCH WINDOW SVG COMPONENT
+   SECTION HEADER — consistent label + heading pattern
    ══════════════════════════════════════════════ */
 
-.arch-window-border {
-  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+.section-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  opacity: 0.7;
+  margin-bottom: 16px;
 }
 
 /* ══════════════════════════════════════════════
@@ -121,35 +198,11 @@ body {
    ══════════════════════════════════════════════ */
 
 .luxury-separator {
-  width: 60px;
+  width: 48px;
   height: 1px;
   background: var(--color-burgundy);
   display: block;
-}
-
-/* ══════════════════════════════════════════════
-   STAGGER ANIMATION DELAYS
-   ══════════════════════════════════════════════ */
-
-.stagger-1 { --stagger-delay: 0.1s; }
-.stagger-2 { --stagger-delay: 0.2s; }
-.stagger-3 { --stagger-delay: 0.3s; }
-.stagger-4 { --stagger-delay: 0.4s; }
-.stagger-5 { --stagger-delay: 0.5s; }
-
-/* ══════════════════════════════════════════════
-   PAGE TRANSITIONS
-   ══════════════════════════════════════════════ */
-
-.page-enter {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-.page-enter-active {
-  opacity: 1;
-  transform: translateY(0);
-  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  opacity: 0.6;
 }
 
 /* ══════════════════════════════════════════════
@@ -158,15 +211,16 @@ body {
 
 .luxury-input {
   width: 100%;
-  padding: 1rem 0;
+  padding: 14px 0;
   border: none;
   border-bottom: 1px solid var(--color-beige-dark);
   background: transparent;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 14px;
   color: var(--color-charcoal);
   outline: none;
   transition: border-color 0.4s ease;
+  letter-spacing: 0.02em;
 }
 
 .luxury-input:focus {
@@ -174,22 +228,24 @@ body {
 }
 
 .luxury-input::placeholder {
-  color: var(--color-beige-dark);
+  color: var(--color-charcoal-light);
+  opacity: 0.5;
   font-style: italic;
+  font-size: 13px;
 }
 
 .luxury-textarea {
   width: 100%;
-  padding: 1rem 0;
+  padding: 14px 0;
   border: none;
   border-bottom: 1px solid var(--color-beige-dark);
   background: transparent;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 14px;
   color: var(--color-charcoal);
   outline: none;
   resize: vertical;
-  min-height: 120px;
+  min-height: 100px;
   transition: border-color 0.4s ease;
 }
 
@@ -197,24 +253,88 @@ body {
   border-bottom-color: var(--color-burgundy);
 }
 
+.luxury-textarea::placeholder {
+  color: var(--color-charcoal-light);
+  opacity: 0.5;
+  font-style: italic;
+}
+
 /* ══════════════════════════════════════════════
-   GRADIENT OVERLAYS
+   ARCH STYLES
    ══════════════════════════════════════════════ */
 
-.overlay-gradient-bottom {
-  background: linear-gradient(
-    to top,
-    rgba(42, 42, 42, 0.7) 0%,
-    rgba(42, 42, 42, 0.3) 40%,
-    transparent 100%
+.arch-shape {
+  border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+}
+
+.arch-clip {
+  clip-path: polygon(
+    0% 30%, 0% 100%, 100% 100%, 100% 30%,
+    95% 18%, 87% 9%, 77% 3%, 65% 0.5%,
+    50% 0%, 35% 0.5%, 23% 3%, 13% 9%, 5% 18%
   );
 }
 
-.overlay-gradient-dark {
-  background: linear-gradient(
-    to top,
-    rgba(42, 42, 42, 0.85) 0%,
-    rgba(42, 42, 42, 0.4) 50%,
-    rgba(42, 42, 42, 0.1) 100%
-  );
+/* ══════════════════════════════════════════════
+   LUXURY SCROLLBAR
+   ══════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 4px;
 }
+
+::-webkit-scrollbar-track {
+  background: var(--color-vanilla);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-beige-dark);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-burgundy);
+}
+
+/* ══════════════════════════════════════════════
+   PLACE ORDER PILL BUTTON
+   ══════════════════════════════════════════════ */
+
+.btn-order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  background-color: var(--color-burgundy);
+  color: var(--color-vanilla);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 12px rgba(141, 45, 50, 0.18);
+}
+
+.btn-order:hover {
+  background-color: transparent;
+  color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+  box-shadow: 0 4px 20px rgba(141, 45, 50, 0.12);
+  transform: translateY(-1px);
+}
+
+/* ══════════════════════════════════════════════
+   STAGGER ANIMATION DELAYS
+   ══════════════════════════════════════════════ */
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }

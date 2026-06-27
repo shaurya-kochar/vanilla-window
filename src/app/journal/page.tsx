@@ -13,58 +13,85 @@ export default function JournalPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-vanilla">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
+      {/* ── Hero ─────────────────────────────── */}
+      <section
+        className="bg-vanilla text-center"
+        style={{ paddingTop: '160px', paddingBottom: '64px' }}
+      >
+        <div className="site-container">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: luxuryEase }}
           >
-            <span className="font-body text-xs uppercase tracking-[0.3em] text-burgundy/70 mb-4 block">
+            <span className="section-label" style={{ display: 'block', marginBottom: '16px' }}>
               The Journal
             </span>
-            <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl text-charcoal leading-[0.95] mb-6">
-              Stories of <span className="italic text-burgundy">Craft</span>
+            <h1
+              className="font-heading text-charcoal"
+              style={{ fontSize: 'clamp(48px, 6vw, 88px)', lineHeight: '0.92', marginBottom: '20px' }}
+            >
+              Stories of <em className="text-burgundy">Craft</em>
             </h1>
-            <p className="font-body text-base text-charcoal-light max-w-lg mx-auto">
-              Behind every creation lies a story — of ingredients, technique, 
+            <p
+              className="font-body text-charcoal-light mx-auto"
+              style={{ fontSize: '15px', lineHeight: '1.8', maxWidth: '380px' }}
+            >
+              Behind every creation lies a story — of ingredients, technique,
               and the relentless pursuit of perfection.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Featured Article */}
-      <section className="pb-20 bg-vanilla">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      {/* ── Featured Article ─────────────────── */}
+      <section className="bg-vanilla" style={{ paddingBottom: '80px' }}>
+        <div className="site-container">
           <SectionReveal>
             <Link href={`/journal/${featured.slug}`} className="group block">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-                <div className="relative aspect-[4/3] overflow-hidden">
+              <div
+                className="grid grid-cols-1 lg:grid-cols-2 items-center"
+                style={{ gap: '64px' }}
+              >
+                <div className="relative overflow-hidden" style={{ aspectRatio: '4/3' }}>
                   <Image
                     src={featured.image}
                     alt={featured.title}
                     fill
-                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.04]"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                 </div>
                 <div>
-                  <span className="font-body text-[10px] uppercase tracking-[0.25em] text-burgundy/60 mb-3 block">
+                  <span
+                    className="font-body text-burgundy/60 uppercase tracking-[0.25em]"
+                    style={{ fontSize: '10px', display: 'block', marginBottom: '12px' }}
+                  >
                     Featured · {featured.category} · {featured.readTime}
                   </span>
-                  <h2 className="font-heading text-3xl md:text-4xl text-charcoal group-hover:text-burgundy transition-colors duration-400 mb-3">
+                  <h2
+                    className="font-heading text-charcoal group-hover:text-burgundy transition-colors duration-400"
+                    style={{ fontSize: 'clamp(28px, 3vw, 44px)', lineHeight: '1.1', marginBottom: '12px' }}
+                  >
                     {featured.title}
                   </h2>
-                  <p className="font-accent text-lg text-charcoal-light italic mb-4">
+                  <p
+                    className="font-accent text-charcoal-light italic"
+                    style={{ fontSize: '18px', marginBottom: '20px' }}
+                  >
                     {featured.subtitle}
                   </p>
-                  <div className="luxury-separator mb-4" />
-                  <p className="font-body text-base text-charcoal-light leading-relaxed mb-6">
+                  <div className="luxury-separator" style={{ marginBottom: '20px' }} />
+                  <p
+                    className="font-body text-charcoal-light leading-[1.8]"
+                    style={{ fontSize: '15px', maxWidth: '420px', marginBottom: '24px' }}
+                  >
                     {featured.excerpt}
                   </p>
-                  <span className="font-body text-xs uppercase tracking-[0.15em] text-burgundy">
+                  <span
+                    className="font-body text-burgundy uppercase tracking-[0.18em]"
+                    style={{ fontSize: '11px' }}
+                  >
                     Read Article →
                   </span>
                 </div>
@@ -74,29 +101,44 @@ export default function JournalPage() {
         </div>
       </section>
 
-      {/* Article Grid */}
-      <section className="py-20 md:py-28 bg-beige">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14">
+      {/* ── Article Grid ─────────────────────── */}
+      <section className="section-spacing bg-beige">
+        <div className="site-container">
+          <div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+            style={{ gap: '48px' }}
+          >
             {rest.map((article, index) => (
-              <SectionReveal key={article.slug} delay={index * 0.15}>
+              <SectionReveal key={article.slug} delay={index * 0.12}>
                 <Link href={`/journal/${article.slug}`} className="group block">
-                  <div className="relative aspect-[3/4] overflow-hidden mb-5">
+                  <div
+                    className="relative overflow-hidden"
+                    style={{ aspectRatio: '3/4', marginBottom: '20px' }}
+                  >
                     <Image
                       src={article.image}
                       alt={article.title}
                       fill
-                      className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                      className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.04]"
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                   </div>
-                  <span className="font-body text-[10px] uppercase tracking-[0.25em] text-burgundy/60 mb-2 block">
+                  <span
+                    className="font-body text-burgundy/60 uppercase tracking-[0.25em]"
+                    style={{ fontSize: '10px', display: 'block', marginBottom: '8px' }}
+                  >
                     {article.category} · {article.readTime}
                   </span>
-                  <h3 className="font-heading text-xl text-charcoal group-hover:text-burgundy transition-colors duration-400 mb-2">
+                  <h3
+                    className="font-heading text-charcoal group-hover:text-burgundy transition-colors duration-400"
+                    style={{ fontSize: '22px', lineHeight: '1.15', marginBottom: '10px' }}
+                  >
                     {article.title}
                   </h3>
-                  <p className="font-body text-sm text-charcoal-light leading-relaxed">
+                  <p
+                    className="font-body text-charcoal-light leading-[1.75]"
+                    style={{ fontSize: '13px' }}
+                  >
                     {article.excerpt.substring(0, 100)}…
                   </p>
                 </Link>

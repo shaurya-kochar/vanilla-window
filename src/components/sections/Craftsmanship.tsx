@@ -8,52 +8,60 @@ const pillars = [
   {
     title: 'Finest Ingredients',
     description:
-      'We source our vanilla from Madagascar, our chocolate from Valrhona, our butter from French dairies, and our eggs from organic farms. Every ingredient is chosen with intention.',
+      'We source our vanilla from Madagascar, chocolate from Valrhona, butter from French dairies, and eggs from organic farms. Every ingredient is chosen with intention.',
     image: '/images/craftsmanship-ingredients.png',
   },
   {
     title: 'Artisan Techniques',
     description:
-      'Our pastry chefs train in classical French techniques — from tempering chocolate to pulling sugar — combined with contemporary innovation. Every technique serves the final experience.',
+      'Our pastry chefs train in classical French techniques — tempering, lamination, pulled sugar — combined with contemporary innovation.',
     image: '/images/journal-article.png',
   },
   {
     title: 'Handcrafted with Care',
     description:
-      'No two Vanilla Window creations are identical. Each cake, each pastry, each sugar flower is made by hand — never mass-produced, never rushed, always extraordinary.',
+      'No two Vanilla Window creations are identical. Each cake, each pastry, each sugar flower is made by hand — never rushed, always extraordinary.',
     image: '/images/about-founder.png',
   },
 ];
 
 export default function Craftsmanship() {
   return (
-    <section className="py-28 md:py-40 bg-vanilla">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Section Header */}
-        <div className="text-center mb-20">
+    <section className="section-spacing bg-vanilla">
+      <div className="site-container">
+
+        {/* ── Section Header ───────────────── */}
+        <div className="text-center" style={{ marginBottom: '80px' }}>
           <SectionReveal>
-            <span className="font-body text-xs uppercase tracking-[0.3em] text-burgundy/70 mb-4 block">
+            <span className="section-label" style={{ display: 'block' }}>
               Our Craft
             </span>
           </SectionReveal>
           <EditorialHeading
             as="h2"
-            className="text-4xl md:text-5xl lg:text-6xl text-charcoal leading-[1.1] mb-6"
+            className="font-heading text-charcoal"
+            style={{ fontSize: 'clamp(36px, 4vw, 56px)', lineHeight: '1.05' }}
           >
-            The Pursuit of <span className="italic text-burgundy">Perfection</span>
+            The Pursuit of <em className="text-burgundy">Perfection</em>
           </EditorialHeading>
         </div>
 
-        {/* Craftsmanship Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+        {/* ── Pillars Grid ─────────────────── */}
+        <div
+          className="grid grid-cols-1 md:grid-cols-3"
+          style={{ gap: '48px' }}
+        >
           {pillars.map((pillar, index) => (
-            <SectionReveal key={pillar.title} delay={index * 0.2}>
-              <div className="text-center">
-                {/* Image in arch shape */}
+            <SectionReveal key={pillar.title} delay={index * 0.18}>
+              <div className="flex flex-col items-center text-center">
+                {/* Arch-shaped image */}
                 <div
-                  className="relative w-full aspect-[3/4] overflow-hidden mb-8 mx-auto max-w-xs"
+                  className="relative overflow-hidden w-full mx-auto"
                   style={{
-                    borderRadius: '50% 50% 0 0 / 30% 30% 0 0',
+                    aspectRatio: '3/4',
+                    maxWidth: '240px',
+                    borderRadius: '50% 50% 0 0 / 25% 25% 0 0',
+                    marginBottom: '32px',
                   }}
                 >
                   <Image
@@ -61,14 +69,20 @@ export default function Craftsmanship() {
                     alt={pillar.title}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 768px) 80vw, 33vw"
                   />
                 </div>
-                <h3 className="font-heading text-2xl text-charcoal mb-3">
+                <h3
+                  className="font-heading text-charcoal"
+                  style={{ fontSize: '24px', marginBottom: '12px' }}
+                >
                   {pillar.title}
                 </h3>
-                <div className="luxury-separator mx-auto mb-4" />
-                <p className="font-body text-sm text-charcoal-light leading-relaxed">
+                <div className="luxury-separator mx-auto" style={{ marginBottom: '16px' }} />
+                <p
+                  className="font-body text-charcoal-light leading-[1.8]"
+                  style={{ fontSize: '14px', maxWidth: '260px' }}
+                >
                   {pillar.description}
                 </p>
               </div>

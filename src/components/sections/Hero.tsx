@@ -2,110 +2,134 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import Link from 'next/link';
 import ArchWindow from '@/components/ui/ArchWindow';
 import { luxuryEase, luxuryEaseSlow } from '@/lib/animations';
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-vanilla overflow-hidden">
-      {/* Background subtle pattern */}
-      <div className="absolute inset-0 opacity-[0.03]" style={{
-        backgroundImage: `radial-gradient(circle at 1px 1px, #8d2d32 1px, transparent 0)`,
-        backgroundSize: '40px 40px',
-      }} />
+    <section className="relative min-h-screen flex items-center bg-vanilla overflow-hidden">
+      {/* Subtle dot grid */}
+      <div
+        className="absolute inset-0 opacity-[0.025] pointer-events-none"
+        style={{
+          backgroundImage: 'radial-gradient(circle, #8d2d32 1px, transparent 0)',
+          backgroundSize: '48px 48px',
+        }}
+      />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20 pt-24 lg:pt-0">
-          {/* Left: Editorial Typography */}
-          <div className="flex-1 text-center lg:text-left order-2 lg:order-1">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.3 }}
-              className="mb-6"
-            >
-              <span className="font-body text-xs uppercase tracking-[0.3em] text-burgundy/70">
-                A Luxury Patisserie
-              </span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 40 }}
+      <div className="site-container relative z-10 w-full">
+        {/*
+          Two-column hero layout.
+          Left: editorial text block
+          Right: arch window image (fixed proportional size)
+          Gap is generous to breathe.
+        */}
+        <div
+          className="grid grid-cols-1 lg:grid-cols-2 items-center"
+          style={{ gap: '80px', paddingTop: '88px' /* header height offset */ }}
+        >
+          {/* ── Left: Typography ─────────────────── */}
+          <div className="order-2 lg:order-1">
+            {/* Label — sits slightly above the heading, optically */}
+            <motion.span
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, delay: 0.5, ease: luxuryEaseSlow }}
-              className="font-heading text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-charcoal leading-[0.95] mb-8"
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="section-label mb-5 block"
+            >
+              A Luxury Patisserie
+            </motion.span>
+
+            {/* Display Heading */}
+            <motion.h1
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.3, delay: 0.55, ease: luxuryEaseSlow }}
+              className="font-heading text-charcoal leading-[0.92] tracking-tight mb-8"
+              style={{ fontSize: 'clamp(52px, 6vw, 88px)' }}
             >
               Where<br />
-              <span className="text-burgundy italic">Art</span> Meets<br />
-              <span className="text-burgundy italic">Flavour</span>
+              <em className="text-burgundy not-italic">Art</em> Meets<br />
+              <em className="text-burgundy">Flavour</em>
             </motion.h1>
 
+            {/* Body */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.9, ease: luxuryEase }}
-              className="font-body text-base md:text-lg text-charcoal-light max-w-md mx-auto lg:mx-0 leading-relaxed mb-10"
+              transition={{ duration: 1, delay: 0.85, ease: luxuryEase }}
+              className="font-body text-charcoal-light leading-[1.75]"
+              style={{ fontSize: '16px', maxWidth: '400px', marginBottom: '40px' }}
             >
-              Every creation at Vanilla Window is a work of art — handcrafted 
+              Every creation at Vanilla Window is a work of art — handcrafted
               with intention, presented with elegance, savoured with emotion.
             </motion.p>
 
+            {/* CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 1.1, ease: luxuryEase }}
-              className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start"
+              transition={{ duration: 1, delay: 1.05, ease: luxuryEase }}
+              className="flex flex-wrap items-center gap-4"
             >
-              <a
+              <Link
                 href="/collections"
-                className="inline-flex items-center px-10 py-4 bg-burgundy text-vanilla font-body text-xs uppercase tracking-[0.2em] hover:bg-burgundy-dark transition-colors duration-500"
+                className="inline-flex items-center font-body uppercase tracking-[0.18em] text-vanilla bg-burgundy hover:bg-burgundy-dark transition-colors duration-500"
+                style={{ fontSize: '11px', padding: '14px 32px' }}
               >
                 Explore Collections
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/about"
-                className="inline-flex items-center px-10 py-4 border border-burgundy text-burgundy font-body text-xs uppercase tracking-[0.2em] hover:bg-burgundy hover:text-vanilla transition-colors duration-500"
+                className="inline-flex items-center font-body uppercase tracking-[0.18em] text-burgundy border border-burgundy hover:bg-burgundy hover:text-vanilla transition-colors duration-500"
+                style={{ fontSize: '11px', padding: '14px 32px' }}
               >
                 Our Story
-              </a>
+              </Link>
             </motion.div>
           </div>
 
-          {/* Right: Arch Window with Hero Image */}
+          {/* ── Right: Arch Window Image ─────────── */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.5, delay: 0.4, ease: luxuryEaseSlow }}
-            className="flex-shrink-0 order-1 lg:order-2"
+            transition={{ duration: 1.6, delay: 0.3, ease: luxuryEaseSlow }}
+            className="flex-shrink-0 order-1 lg:order-2 flex justify-center lg:justify-end"
           >
             <ArchWindow size="hero">
               <Image
                 src="/images/hero-cake.png"
-                alt="Luxury celebration cake viewed through an arch window"
+                alt="A luxury celebration cake presented through an arch window"
                 fill
-                className="object-cover"
+                className="object-cover object-center"
                 priority
-                sizes="(max-width: 768px) 100vw, 560px"
+                sizes="(max-width: 768px) 90vw, 580px"
               />
             </ArchWindow>
           </motion.div>
         </div>
       </div>
 
-      {/* Scroll Indicator */}
+      {/* Scroll indicator — centered at bottom */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        transition={{ delay: 2.2, duration: 1 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        aria-hidden="true"
       >
-        <span className="font-body text-[10px] uppercase tracking-[0.3em] text-charcoal-light">
+        <span
+          className="font-body text-charcoal-light/50 uppercase tracking-[0.3em]"
+          style={{ fontSize: '9px' }}
+        >
           Scroll
         </span>
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-[1px] h-8 bg-burgundy/40"
+          animate={{ y: [0, 7, 0] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          className="w-px bg-burgundy/30"
+          style={{ height: '32px' }}
         />
       </motion.div>
     </section>

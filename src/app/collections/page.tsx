@@ -4,8 +4,6 @@ import { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import SectionReveal from '@/components/ui/SectionReveal';
-import EditorialHeading from '@/components/ui/EditorialHeading';
 import { collections, allProducts } from '@/data/collections';
 import { luxuryEase } from '@/lib/animations';
 import { useSearchParams } from 'next/navigation';
@@ -28,91 +26,121 @@ function CollectionsContent() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-20 bg-vanilla">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 text-center">
+      {/* ── Hero ─────────────────────────────── */}
+      <section
+        className="bg-vanilla text-center"
+        style={{ paddingTop: '160px', paddingBottom: '64px' }}
+      >
+        <div className="site-container">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: luxuryEase }}
           >
-            <span className="font-body text-xs uppercase tracking-[0.3em] text-burgundy/70 mb-4 block">
+            <span className="section-label" style={{ display: 'block', marginBottom: '16px' }}>
               Our Collections
             </span>
-            <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl text-charcoal leading-[0.95] mb-6">
+            <h1
+              className="font-heading text-charcoal"
+              style={{ fontSize: 'clamp(48px, 6vw, 88px)', lineHeight: '0.92', marginBottom: '24px' }}
+            >
               A Gallery of<br />
-              <span className="italic text-burgundy">Edible Art</span>
+              <em className="text-burgundy">Edible Art</em>
             </h1>
-            <p className="font-body text-base text-charcoal-light max-w-lg mx-auto">
-              Every creation is handcrafted with intention — browse our 
+            <p
+              className="font-body text-charcoal-light mx-auto"
+              style={{ fontSize: '15px', lineHeight: '1.8', maxWidth: '400px' }}
+            >
+              Every creation is handcrafted with intention — browse our
               collections and discover the artistry within.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Filters */}
-      <section className="bg-vanilla border-y border-beige-dark/30">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="flex items-center justify-center gap-6 md:gap-10 py-6 overflow-x-auto">
+      {/* ── Filter Bar ───────────────────────── */}
+      <div
+        className="bg-vanilla sticky top-[88px] z-30"
+        style={{ borderTop: '1px solid var(--color-beige-dark)', borderBottom: '1px solid var(--color-beige-dark)' }}
+      >
+        <div className="site-container">
+          <div
+            className="flex items-center justify-center overflow-x-auto"
+            style={{ gap: '40px', paddingTop: '20px', paddingBottom: '20px' }}
+          >
             {filters.map((filter) => (
               <button
                 key={filter.value}
                 onClick={() => setActiveFilter(filter.value)}
-                className={`font-body text-xs uppercase tracking-[0.2em] whitespace-nowrap pb-1 transition-colors duration-400 border-b-[1px] ${
+                className={`font-body uppercase tracking-[0.2em] whitespace-nowrap transition-all duration-400 border-b ${
                   activeFilter === filter.value
                     ? 'text-burgundy border-burgundy'
                     : 'text-charcoal-light border-transparent hover:text-burgundy'
                 }`}
+                style={{ fontSize: '11px', paddingBottom: '2px' }}
               >
                 {filter.label}
               </button>
             ))}
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* Products Grid */}
-      <section className="py-20 md:py-28 bg-vanilla">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
+      {/* ── Products Grid ────────────────────── */}
+      <section className="section-spacing bg-vanilla">
+        <div className="site-container">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeFilter}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
+              exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.5, ease: luxuryEase }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14"
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+              style={{ gap: '48px' }}
             >
               {filteredProducts.map((product, index) => (
                 <motion.div
                   key={product.slug}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1, ease: luxuryEase }}
+                  transition={{ duration: 0.55, delay: index * 0.08, ease: luxuryEase }}
                 >
                   <Link href={`/collections/${product.slug}`} className="group block">
-                    {/* Arch-shaped image */}
+                    {/* Arch image */}
                     <div
-                      className="relative aspect-[3/4] overflow-hidden mb-5"
-                      style={{ borderRadius: '50% 50% 0 0 / 25% 25% 0 0' }}
+                      className="relative overflow-hidden"
+                      style={{
+                        aspectRatio: '3/4',
+                        borderRadius: '50% 50% 0 0 / 25% 25% 0 0',
+                        marginBottom: '20px',
+                      }}
                     >
                       <Image
                         src={product.image}
                         alt={product.name}
                         fill
-                        className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        className="object-cover transition-transform duration-[1200ms] group-hover:scale-[1.04]"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       />
-                      <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/10 transition-colors duration-700" />
+                      <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/8 transition-colors duration-700" />
                     </div>
-                    <span className="font-body text-[10px] uppercase tracking-[0.25em] text-burgundy/60 mb-1 block">
+                    <span
+                      className="font-body text-burgundy/60 uppercase tracking-[0.25em]"
+                      style={{ fontSize: '10px', display: 'block', marginBottom: '6px' }}
+                    >
                       {product.subtitle}
                     </span>
-                    <h3 className="font-heading text-xl text-charcoal group-hover:text-burgundy transition-colors duration-400 mb-1">
+                    <h3
+                      className="font-heading text-charcoal group-hover:text-burgundy transition-colors duration-400"
+                      style={{ fontSize: '22px', lineHeight: '1.15', marginBottom: '4px' }}
+                    >
                       {product.name}
                     </h3>
-                    <p className="font-body text-sm text-charcoal-light">
+                    <p
+                      className="font-body text-charcoal-light"
+                      style={{ fontSize: '13px' }}
+                    >
                       {product.price}
                     </p>
                   </Link>
@@ -128,11 +156,18 @@ function CollectionsContent() {
 
 export default function CollectionsPage() {
   return (
-    <Suspense fallback={
-      <div className="min-h-screen bg-vanilla flex items-center justify-center">
-        <span className="font-heading text-2xl text-burgundy/50 italic">Loading collections...</span>
-      </div>
-    }>
+    <Suspense
+      fallback={
+        <div
+          className="bg-vanilla flex items-center justify-center"
+          style={{ minHeight: '100vh' }}
+        >
+          <span className="font-heading text-burgundy/40 italic" style={{ fontSize: '24px' }}>
+            Loading collections…
+          </span>
+        </div>
+      }
+    >
       <CollectionsContent />
     </Suspense>
   );

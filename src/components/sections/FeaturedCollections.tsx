@@ -10,75 +10,88 @@ import { luxuryEase } from '@/lib/animations';
 
 export default function FeaturedCollections() {
   return (
-    <section className="py-28 md:py-40 bg-beige">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Section Header */}
-        <div className="text-center mb-20">
+    <section className="section-spacing bg-beige">
+      <div className="site-container">
+
+        {/* ── Section Header ───────────────── */}
+        <div className="text-center" style={{ marginBottom: '80px' }}>
           <SectionReveal>
-            <span className="font-body text-xs uppercase tracking-[0.3em] text-burgundy/70 mb-4 block">
+            <span className="section-label" style={{ justifyContent: 'center', display: 'block' }}>
               Our Collections
             </span>
           </SectionReveal>
           <EditorialHeading
             as="h2"
-            className="text-4xl md:text-5xl lg:text-6xl text-charcoal leading-[1.1] mb-6"
+            className="font-heading text-charcoal leading-[1.05]"
+            style={{ fontSize: 'clamp(36px, 4vw, 56px)', marginBottom: '20px' }}
           >
-            Curated <span className="italic text-burgundy">Creations</span>
+            Curated <em className="text-burgundy">Creations</em>
           </EditorialHeading>
           <SectionReveal>
-            <p className="font-body text-base text-charcoal-light max-w-lg mx-auto">
-              Each collection tells a story — discover our world of handcrafted 
+            <p
+              className="font-body text-charcoal-light mx-auto"
+              style={{ fontSize: '15px', maxWidth: '420px', lineHeight: '1.8' }}
+            >
+              Each collection tells a story — discover our world of handcrafted
               luxury through four carefully curated ranges.
             </p>
           </SectionReveal>
         </div>
 
-        {/* Collections Grid — Editorial Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+        {/* ── Collections Grid ─────────────── */}
+        <div
+          className="grid grid-cols-1 md:grid-cols-2"
+          style={{ gap: '48px' }}
+        >
           {collections.map((collection, index) => (
-            <SectionReveal key={collection.slug} delay={index * 0.15}>
+            <SectionReveal key={collection.slug} delay={index * 0.12}>
               <Link href={`/collections?category=${collection.slug}`}>
                 <motion.div
-                  className="group relative cursor-pointer"
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.6, ease: luxuryEase }}
+                  className="group cursor-pointer"
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.5, ease: luxuryEase }}
                 >
                   {/* Image */}
-                  <div className="relative aspect-[4/3] overflow-hidden mb-6">
+                  <div
+                    className="relative overflow-hidden"
+                    style={{ aspectRatio: '4/3', marginBottom: '24px' }}
+                  >
                     <Image
                       src={collection.image}
                       alt={collection.name}
                       fill
-                      className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                      className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
-                    {/* Hover overlay */}
-                    <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/10 transition-colors duration-700" />
+                    <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/8 transition-colors duration-700" />
                   </div>
 
                   {/* Text */}
                   <div>
-                    <span className="font-body text-[10px] uppercase tracking-[0.3em] text-burgundy/60 mb-2 block">
+                    <span
+                      className="font-body text-burgundy/60 uppercase tracking-[0.28em]"
+                      style={{ fontSize: '10px', display: 'block', marginBottom: '8px' }}
+                    >
                       {collection.tagline}
                     </span>
-                    <h3 className="font-heading text-2xl md:text-3xl text-charcoal mb-2 group-hover:text-burgundy transition-colors duration-500">
+                    <h3
+                      className="font-heading text-charcoal group-hover:text-burgundy transition-colors duration-500"
+                      style={{ fontSize: '28px', marginBottom: '10px', lineHeight: '1.1' }}
+                    >
                       {collection.name}
                     </h3>
-                    <p className="font-body text-sm text-charcoal-light leading-relaxed max-w-md">
+                    <p
+                      className="font-body text-charcoal-light leading-[1.75]"
+                      style={{ fontSize: '14px', maxWidth: '380px', marginBottom: '16px' }}
+                    >
                       {collection.description}
                     </p>
-                    <div className="mt-4 flex items-center gap-2 text-burgundy">
-                      <span className="font-body text-xs uppercase tracking-[0.15em]">
-                        Explore
-                      </span>
-                      <motion.span
-                        className="inline-block"
-                        initial={{ x: 0 }}
-                        whileHover={{ x: 4 }}
-                      >
-                        →
-                      </motion.span>
-                    </div>
+                    <span
+                      className="font-body text-burgundy uppercase tracking-[0.18em] group-hover:gap-3 inline-flex items-center gap-2 transition-all duration-400"
+                      style={{ fontSize: '11px' }}
+                    >
+                      Explore <span className="inline-block group-hover:translate-x-1 transition-transform duration-400">→</span>
+                    </span>
                   </div>
                 </motion.div>
               </Link>

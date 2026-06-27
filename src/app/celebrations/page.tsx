@@ -34,22 +34,26 @@ export default function CelebrationsPage() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-vanilla">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
+      <section className="bg-vanilla text-center" style={{ paddingTop: '160px', paddingBottom: '64px' }}>
+        <div className="site-container">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: luxuryEase }}
           >
-            <span className="font-body text-xs uppercase tracking-[0.3em] text-burgundy/70 mb-4 block">
-              Bespoke Creations
-            </span>
-            <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl text-charcoal leading-[0.95] mb-6">
+            <span className="section-label" style={{ display: 'block', marginBottom: '16px' }}>Bespoke Creations</span>
+            <h1
+              className="font-heading text-charcoal"
+              style={{ fontSize: 'clamp(48px, 6vw, 88px)', lineHeight: '0.92', marginBottom: '24px' }}
+            >
               Your Celebration,<br />
-              <span className="italic text-burgundy">Our Canvas</span>
+              <em className="text-burgundy">Our Canvas</em>
             </h1>
-            <p className="font-body text-base text-charcoal-light max-w-lg mx-auto">
-              Every milestone deserves a masterpiece. Share your vision with us, 
+            <p
+              className="font-body text-charcoal-light mx-auto"
+              style={{ fontSize: '15px', lineHeight: '1.8', maxWidth: '440px' }}
+            >
+              Every milestone deserves a masterpiece. Share your vision with us,
               and we&apos;ll create something extraordinary — crafted exclusively for your moment.
             </p>
           </motion.div>
@@ -57,8 +61,9 @@ export default function CelebrationsPage() {
       </section>
 
       {/* Form */}
-      <section className="py-20 md:py-28 bg-beige">
-        <div className="max-w-2xl mx-auto px-6 md:px-12">
+      <section className="section-spacing bg-beige">
+        <div className="site-container">
+          <div style={{ maxWidth: '580px', margin: '0 auto' }}>
           {submitted ? (
             <SectionReveal>
               <div className="text-center py-20">
@@ -77,14 +82,14 @@ export default function CelebrationsPage() {
           ) : (
             <SectionReveal>
               <form onSubmit={handleSubmit} className="space-y-10">
-                <div className="text-center mb-8">
+                <div className="text-center" style={{ marginBottom: '48px' }}>
                   <EditorialHeading
                     as="h2"
-                    className="text-2xl md:text-3xl text-charcoal mb-2"
+                    style={{ fontSize: 'clamp(24px, 2.5vw, 36px)', marginBottom: '16px' }}
                   >
-                    Tell Us About Your <span className="italic text-burgundy">Vision</span>
+                    Tell Us About Your <em className="text-burgundy">Vision</em>
                   </EditorialHeading>
-                  <div className="luxury-separator mx-auto mt-4" />
+                  <div className="luxury-separator mx-auto" />
                 </div>
 
                 {/* Name */}
@@ -196,10 +201,11 @@ export default function CelebrationsPage() {
                 </div>
 
                 {/* Submit */}
-                <div className="text-center pt-4">
+                <div className="text-center" style={{ paddingTop: '16px' }}>
                   <button
                     type="submit"
-                    className="inline-flex items-center px-12 py-4 bg-burgundy text-vanilla font-body text-xs uppercase tracking-[0.2em] hover:bg-burgundy-dark transition-colors duration-500"
+                    className="inline-flex items-center font-body text-vanilla bg-burgundy hover:bg-burgundy-dark transition-colors duration-500 uppercase tracking-[0.2em]"
+                    style={{ fontSize: '11px', padding: '14px 40px' }}
                   >
                     Submit Enquiry
                   </button>
@@ -207,6 +213,7 @@ export default function CelebrationsPage() {
               </form>
             </SectionReveal>
           )}
+          </div>
         </div>
       </section>
     </>

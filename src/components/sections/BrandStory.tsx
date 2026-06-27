@@ -1,47 +1,54 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import SectionReveal from '@/components/ui/SectionReveal';
 import EditorialHeading from '@/components/ui/EditorialHeading';
-import { fadeUpStagger } from '@/lib/animations';
 
 export default function BrandStory() {
   return (
-    <section className="py-28 md:py-40 bg-vanilla">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          {/* Image */}
+    <section className="section-spacing bg-vanilla">
+      <div className="site-container">
+        <div className="grid grid-cols-1 lg:grid-cols-2 items-center" style={{ gap: '80px' }}>
+
+          {/* ── Image ─────────────────────────── */}
           <SectionReveal>
-            <div className="relative aspect-[4/5] overflow-hidden">
+            <div
+              className="relative overflow-hidden"
+              style={{ aspectRatio: '4/5', borderRadius: '50% 50% 0 0 / 25% 25% 0 0' }}
+            >
               <Image
                 src="/images/about-founder.png"
                 alt="Artisan pastry chef carefully decorating a cake"
                 fill
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
               {/* Decorative arch overlay */}
-              <div className="absolute bottom-0 left-8 right-8 h-2/3 border-t-[2px] border-x-[2px] border-burgundy/20" style={{
-                borderRadius: '50% 50% 0 0 / 30% 30% 0 0',
-              }} />
+              <div
+                className="absolute inset-x-8 bottom-0 pointer-events-none"
+                style={{
+                  height: '65%',
+                  border: '1.5px solid rgba(141,45,50,0.15)',
+                  borderBottom: 'none',
+                  borderRadius: '50% 50% 0 0 / 35% 35% 0 0',
+                }}
+              />
             </div>
           </SectionReveal>
 
-          {/* Content */}
+          {/* ── Content ────────────────────────── */}
           <div>
             <SectionReveal>
-              <span className="font-body text-xs uppercase tracking-[0.3em] text-burgundy/70 mb-4 block">
-                Our Philosophy
-              </span>
+              <span className="section-label">Our Philosophy</span>
             </SectionReveal>
 
             <EditorialHeading
               as="h2"
-              className="text-4xl md:text-5xl lg:text-6xl text-charcoal leading-[1.1] mb-8"
+              className="font-heading text-charcoal leading-[1.05] mb-8"
+              style={{ fontSize: 'clamp(36px, 4vw, 56px)' }}
             >
               The Art of<br />
-              <span className="italic text-burgundy">Patisserie</span>
+              <em className="text-burgundy">Patisserie</em>
             </EditorialHeading>
 
             <SectionReveal>
@@ -49,41 +56,47 @@ export default function BrandStory() {
             </SectionReveal>
 
             <SectionReveal>
-              <motion.p
-                variants={fadeUpStagger}
-                className="font-body text-base md:text-lg text-charcoal-light leading-relaxed mb-6"
+              <p
+                className="font-body text-charcoal-light leading-[1.85]"
+                style={{ fontSize: '15px', marginBottom: '20px', maxWidth: '480px' }}
               >
-                At Vanilla Window, we believe that dessert is not merely something 
-                to be eaten — it is something to be experienced. Every creation that 
-                leaves our atelier is the result of hours of patient craftsmanship, 
-                the finest ingredients sourced from around the world, and an unwavering 
-                commitment to beauty.
-              </motion.p>
+                At Vanilla Window, we believe that dessert is not merely something
+                to be eaten — it is something to be experienced. Every creation that
+                leaves our atelier is the result of hours of patient craftsmanship,
+                the finest ingredients sourced from around the world, and an
+                unwavering commitment to beauty.
+              </p>
             </SectionReveal>
 
             <SectionReveal>
-              <motion.p
-                variants={fadeUpStagger}
-                className="font-body text-base md:text-lg text-charcoal-light leading-relaxed mb-8"
+              <p
+                className="font-body text-charcoal-light leading-[1.85]"
+                style={{ fontSize: '15px', maxWidth: '480px', marginBottom: '48px' }}
               >
-                We don&apos;t bake cakes. We compose experiences. Each layer, each 
-                texture, each carefully placed garnish tells a story — of tradition, 
+                We don&apos;t bake cakes. We compose experiences. Each layer, each
+                texture, each carefully placed garnish tells a story — of tradition,
                 of innovation, of celebration.
-              </motion.p>
+              </p>
             </SectionReveal>
 
             <SectionReveal>
-              <div className="flex items-center gap-12 mt-10">
+              <div className="flex items-start" style={{ gap: '48px' }}>
                 {[
-                  { number: 'Art', desc: 'in every detail' },
-                  { number: 'Craft', desc: 'in every layer' },
-                  { number: 'Joy', desc: 'in every bite' },
+                  { word: 'Art', desc: 'in every detail' },
+                  { word: 'Craft', desc: 'in every layer' },
+                  { word: 'Joy', desc: 'in every bite' },
                 ].map((item) => (
-                  <div key={item.number} className="text-center">
-                    <span className="font-heading text-2xl md:text-3xl text-burgundy block mb-1">
-                      {item.number}
+                  <div key={item.word}>
+                    <span
+                      className="font-heading text-burgundy block"
+                      style={{ fontSize: '28px', marginBottom: '4px' }}
+                    >
+                      {item.word}
                     </span>
-                    <span className="font-body text-xs text-charcoal-light uppercase tracking-widest">
+                    <span
+                      className="font-body text-charcoal-light uppercase tracking-widest"
+                      style={{ fontSize: '10px' }}
+                    >
                       {item.desc}
                     </span>
                   </div>

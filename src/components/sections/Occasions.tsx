@@ -34,34 +34,38 @@ const occasions = [
 
 export default function Occasions() {
   return (
-    <section className="py-28 md:py-40 bg-beige">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Section Header */}
-        <div className="text-center mb-20">
+    <section className="section-spacing bg-beige">
+      <div className="site-container">
+
+        {/* ── Section Header ───────────────── */}
+        <div className="text-center" style={{ marginBottom: '80px' }}>
           <SectionReveal>
-            <span className="font-body text-xs uppercase tracking-[0.3em] text-burgundy/70 mb-4 block">
+            <span className="section-label" style={{ display: 'block' }}>
               For Every Moment
             </span>
           </SectionReveal>
           <EditorialHeading
             as="h2"
-            className="text-4xl md:text-5xl lg:text-6xl text-charcoal leading-[1.1] mb-6"
+            className="font-heading text-charcoal"
+            style={{ fontSize: 'clamp(36px, 4vw, 56px)', lineHeight: '1.05' }}
           >
-            Occasions Worth <span className="italic text-burgundy">Celebrating</span>
+            Occasions Worth <em className="text-burgundy">Celebrating</em>
           </EditorialHeading>
         </div>
 
-        {/* Occasions — Alternating Layout */}
-        <div className="space-y-20 md:space-y-32">
+        {/* ── Alternating Layout ────────────── */}
+        <div className="flex flex-col" style={{ gap: '96px' }}>
           {occasions.map((occasion, index) => (
             <SectionReveal key={occasion.title}>
               <div
-                className={`grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center ${
-                  index % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''
-                }`}
+                className="grid grid-cols-1 md:grid-cols-2 items-center"
+                style={{ gap: '64px' }}
               >
-                {/* Image */}
-                <div className="relative aspect-[4/3] overflow-hidden">
+                {/* Image — alternates left/right */}
+                <div
+                  className={`relative overflow-hidden ${index % 2 === 1 ? 'md:order-2' : ''}`}
+                  style={{ aspectRatio: '4/3' }}
+                >
                   <Image
                     src={occasion.image}
                     alt={occasion.title}
@@ -71,23 +75,33 @@ export default function Occasions() {
                   />
                 </div>
 
-                {/* Content */}
-                <div className={index % 2 === 1 ? 'md:pr-8' : 'md:pl-8'}>
-                  <span className="font-body text-[10px] uppercase tracking-[0.3em] text-burgundy/60 mb-3 block">
+                {/* Text */}
+                <div className={index % 2 === 1 ? 'md:order-1' : ''}>
+                  <span
+                    className="font-body text-burgundy/50 uppercase tracking-[0.3em]"
+                    style={{ fontSize: '10px', display: 'block', marginBottom: '12px' }}
+                  >
                     0{index + 1}
                   </span>
-                  <h3 className="font-heading text-3xl md:text-4xl text-charcoal mb-4">
+                  <h3
+                    className="font-heading text-charcoal"
+                    style={{ fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: '1.1', marginBottom: '16px' }}
+                  >
                     {occasion.title}
                   </h3>
-                  <div className="luxury-separator mb-6" />
-                  <p className="font-body text-base text-charcoal-light leading-relaxed mb-6">
+                  <div className="luxury-separator" style={{ marginBottom: '20px' }} />
+                  <p
+                    className="font-body text-charcoal-light leading-[1.8]"
+                    style={{ fontSize: '15px', maxWidth: '420px', marginBottom: '24px' }}
+                  >
                     {occasion.description}
                   </p>
                   <Link
                     href="/celebrations"
-                    className="inline-flex items-center gap-2 font-body text-xs uppercase tracking-[0.15em] text-burgundy hover:text-burgundy-dark transition-colors"
+                    className="inline-flex items-center gap-2 font-body text-burgundy hover:text-burgundy-dark transition-colors duration-400 uppercase tracking-[0.18em]"
+                    style={{ fontSize: '11px' }}
                   >
-                    Enquire Now <span>→</span>
+                    Enquire Now <span className="inline-block">→</span>
                   </Link>
                 </div>
               </div>
